@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050507">
+    <title>ZERR × FRX 正式合併公告 | 2027.1/1 跨越十一載技術積澱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-obsidian: #050507;
+            --bg-surface: #0B0C10;
+            --bg-elevated: #111319;
+            --border-hairline: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text-primary: #F5F5F7;
+            --text-secondary: #9898A0;
+            --text-muted: #5E5E66;
+            --accent-gold: #D4AF37;
+            --accent-gold-light: #F3E5AB;
+            --accent-gold-dim: rgba(212, 175, 55, 0.14);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            min-height: 100vh;
+            position: relative;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: rgba(212, 175, 55, 0.28);
+            color: #FFF;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 560px;
+            height: 560px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.055) 0%, rgba(255, 255, 255, 0.015) 35%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.4s ease;
+            will-change: left, top;
+        }
+
+        @media (hover: none) {
+            .cursor-glow {
+                display: none;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 48px;
+            }
+        }
+
+        .telemetry-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: #08090C;
+            border-bottom: 1px solid var(--border-hairline);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+        }
+
+        .telemetry-track {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 38s linear infinite;
+        }
+
+        .telemetry-track:hover {
+            animation-play-state: paused;
+        }
+
+        .telemetry-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 28px;
+        }
+
+        .telemetry-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            box-shadow: 0 0 8px var(--accent-gold);
+        }
+
+        .telemetry-highlight {
+            color: var(--accent-gold-light);
+            font-weight: 500;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .site-header {
+            position: fixed;
+            top: 32px;
+            left: 0;
+            right: 0;
+            z-index: 90;
+            padding: 16px 24px;
+            transition: padding 0.4s var(--ease-out-expo);
+        }
+
+        @media (min-width: 768px) {
+            .site-header {
+                padding: 20px 48px;
+            }
+            .site-header.scrolled {
+                padding: 12px 48px;
+            }
+        }
+
+        .nav-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 64px;
+            background: rgba(11, 12, 16, 0.72);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .site-header.scrolled .nav-shell {
+            background: rgba(8, 9, 12, 0.88);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #000;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .brand-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .brand-lockup:hover .brand-emblem img {
+            transform: scale(1.06);
+        }
+
+        .brand-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-wordmark {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            line-height: 1.2;
+        }
+
+        .brand-wordmark span.cross {
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+
+        .brand-sub {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-secondary);
+            letter-spacing: 0.14em;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.25s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s var(--ease-out-expo);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-pill {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        @media (min-width: 1200px) {
+            .status-pill {
+                display: inline-flex;
+            }
+        }
+
+        .status-pulse {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22C55E;
+            position: relative;
+        }
+
+        .status-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid #22C55E;
+            animation: ripple 2.4s infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        .btn-frx {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 9px;
+            background: var(--text-primary);
+            color: #050507;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: transform 0.25s var(--ease-out-expo), background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-frx:hover {
+            background: var(--accent-gold-light);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-frx svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.25s var(--ease-out-expo);
+        }
+
+        .btn-frx:hover svg {
+            transform: translate(2px, -2px);
+        }
+
+        .mobile-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 116px;
+            left: 24px;
+            right: 24px;
+            background: rgba(11, 12, 16, 0.96);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 20px;
+            z-index: 89;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-12px);
+            transition: opacity 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+        }
+
+        .mobile-drawer.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .mobile-drawer a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .mobile-drawer a:last-child {
+            border-bottom: none;
+        }
+
+        .hero-section {
+            position: relative;
+            padding-top: 168px;
+            padding-bottom: 110px;
+            border-bottom: 1px solid var(--border-hairline);
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .hero-section {
+                padding-top: 204px;
+                padding-bottom: 140px;
+            }
+        }
+
+        .architectural-grid {
+            position: absolute;
+            inset: 0;
+            background-size: 64px 64px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .hero-beam {
+            position: absolute;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 460px;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.11) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .hero-grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 56px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid-layout {
+                grid-template-columns: 1.25fr 0.85fr;
+                gap: 64px;
+            }
+        }
+
+        .eyebrow-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            color: var(--accent-gold-light);
+            margin-bottom: 28px;
+        }
+
+        .hero-headline {
+            font-size: clamp(2.4rem, 5.2vw, 4.35rem);
+            font-weight: 800;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 26px;
+        }
+
+        .hero-headline .gold-accent {
+            background: linear-gradient(135deg, #FFFFFF 15%, #F3E5AB 55%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero-lead {
+            font-size: clamp(1rem, 1.35vw, 1.18rem);
+            color: var(--text-secondary);
+            max-width: 620px;
+            line-height: 1.8;
+            font-weight: 400;
+            margin-bottom: 38px;
+        }
+
+        .hero-lead strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-primary-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 28px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
+            color: #050507;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+        }
+
+        .btn-primary-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(212, 175, 55, 0.28);
+        }
+
+        .btn-secondary-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 26px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-out-expo);
+        }
+
+        .btn-secondary-outline:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.32);
+            transform: translateY(-2px);
+        }
+
+        .monolith-card {
+            background: linear-gradient(180deg, rgba(17, 19, 25, 0.9) 0%, rgba(10, 11, 15, 0.95) 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .monolith-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 175, 55, 0.09), transparent 45%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .monolith-card:hover::before {
+            opacity: 1;
+        }
+
+        .monolith-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+        }
+
+        .dual-crest-stage {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .crest-box {
+            background: rgba(5, 5, 7, 0.7);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: border-color 0.35s ease, transform 0.35s var(--ease-out-expo);
+        }
+
+        .crest-box:hover {
+            border-color: rgba(212, 175, 55, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .crest-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: #000;
+            margin-bottom: 12px;
+        }
+
+        .crest-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .crest-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+        }
+
+        .crest-year {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-gold);
+            margin-top: 3px;
+        }
+
+        .fusion-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fusion-node {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold-light);
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .countdown-panel {
+            background: rgba(5, 5, 7, 0.85);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .countdown-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .countdown-digits {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .digit-cell {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 12px 6px;
+            text-align: center;
+        }
+
+        .digit-value {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+            line-height: 1.1;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .digit-cell.highlight .digit-value {
+            color: var(--accent-gold-light);
+        }
+
+        .digit-unit {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 0.12em;
+            margin-top: 6px;
+        }
+
+        .section-block {
+            padding: 104px 0;
+            border-bottom: 1px solid var(--border-hairline);
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .section-block {
+                padding: 136px 0;
+            }
+        }
+
+        .section-header {
+            max-width: 760px;
+            margin-bottom: 64px;
+        }
+
+        .section-kicker {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.22;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .editorial-paper {
+            background: linear-gradient(180deg, #0D0E13 0%, #090A0E 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 36px 28px;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (min-width: 768px) {
+            .editorial-paper {
+                padding: 64px 72px;
+            }
+        }
+
+        .letter-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 28px;
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .letter-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #D1D1D6;
+        }
+
+        @media (min-width: 900px) {
+            .letter-body {
+                grid-template-columns: 1fr 1fr;
+                gap: 48px;
+            }
+        }
+
+        .letter-col p + p {
+            margin-top: 22px;
+        }
+
+        .letter-signature-row {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-hairline);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        @media (min-width: 640px) {
+            .letter-signature-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .sig-block {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .sig-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: #000;
+            flex-shrink: 0;
+        }
+
+        .sig-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sig-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .sig-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            margin-bottom: 48px;
+        }
+
+        @media (min-width: 960px) {
+            .heritage-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .spotlight-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 18px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.35s ease, transform 0.4s var(--ease-out-expo);
+        }
+
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 175, 55, 0.08), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .spotlight-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .entity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .entity-badge img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+            background: #000;
+        }
+
+        .entity-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-hairline);
+            color: var(--accent-gold-light);
+        }
+
+        .metric-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .metric-num {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .synergy-tabs {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        @media (min-width: 768px) {
+            .synergy-tabs {
+                padding: 40px;
+            }
+        }
+
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid var(--border-hairline);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn.active {
+            background: var(--text-primary);
+            color: #050507;
+            border-color: var(--text-primary);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: panelFade 0.45s var(--ease-out-expo);
+        }
+
+        .tab-panel.active {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        @media (min-width: 900px) {
+            .tab-panel.active {
+                grid-template-columns: 1.1fr 0.9fr;
+                align-items: center;
+            }
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .spec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .spec-item {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .spec-key {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .spec-val {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-gold-light);
+            text-align: right;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            max-width: 880px;
+            margin: 0 auto;
+            padding-left: 36px;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-wrapper {
+                padding-left: 56px;
+            }
+        }
+
+        .timeline-rail-bg {
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border-hairline);
+        }
+
+        .timeline-rail-fill {
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            width: 2px;
+            height: 0%;
+            background: linear-gradient(180deg, var(--accent-gold) 0%, #FFF 100%);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            transition: height 0.15s linear;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 48px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -31px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-obsidian);
+            border: 2px solid var(--text-muted);
+            transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-dot {
+                left: -51px;
+            }
+        }
+
+        .timeline-item.is-reached .timeline-dot {
+            border-color: var(--accent-gold);
+            background: var(--accent-gold);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.65);
+            transform: scale(1.15);
+        }
+
+        .timeline-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 26px 28px;
+            transition: border-color 0.35s ease;
+        }
+
+        .timeline-item.major .timeline-card {
+            border-color: rgba(212, 175, 55, 0.42);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(11, 12, 16, 0.96) 65%);
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .timeline-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .faq-list {
+            max-width: 880px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 26px 0;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            cursor: pointer;
+            transition: color 0.25s ease;
+        }
+
+        .faq-trigger:hover {
+            color: var(--accent-gold-light);
+        }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .faq-answer-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s var(--ease-out-expo);
+        }
+
+        .faq-item.open .faq-answer-wrap {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer-inner {
+            overflow: hidden;
+        }
+
+        .faq-answer-text {
+            padding-bottom: 26px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .site-footer {
+            background: #040406;
+            padding: 80px 0 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            padding-bottom: 64px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+                gap: 40px;
+            }
+        }
+
+        .footer-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logos {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logos img {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+            background: #000;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold-light);
+        }
+
+        .footer-bottom {
+            padding-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <div class="telemetry-bar" role="region" aria-label="合併狀態即時資訊">
+        <div class="telemetry-track">
+            <div class="telemetry-item">
+                <span class="telemetry-dot"></span>
+                <span>CORPORATE MERGER NOTICE</span>
+                <span class="telemetry-highlight">ZERR (2015) × FRX (2026)</span>
+            </div>
+            <div class="telemetry-item">
+                <span>EFFECTIVE DATE:</span>
+                <span class="telemetry-highlight">2027.1/1 正式合併 (00:00 UTC+8)</span>
+            </div>
+            <div class="telemetry-item">
+                <span>UNIFIED ARCHITECTURE:</span>
+                <span>CORE INFRASTRUCTURE + NEXT-GEN AI OS</span>
+            </div>
+            <div class="telemetry-item">
+                <span>OFFICIAL FRX PORTAL:</span>
+                <span class="telemetry-highlight">FRX-2026.VERCEL.APP</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="telemetry-dot"></span>
+                <span>CORPORATE MERGER NOTICE</span>
+                <span class="telemetry-highlight">ZERR (2015) × FRX (2026)</span>
+            </div>
+            <div class="telemetry-item">
+                <span>EFFECTIVE DATE:</span>
+                <span class="telemetry-highlight">2027.1/1 正式合併 (00:00 UTC+8)</span>
+            </div>
+            <div class="telemetry-item">
+                <span>UNIFIED ARCHITECTURE:</span>
+                <span>CORE INFRASTRUCTURE + NEXT-GEN AI OS</span>
+            </div>
+            <div class="telemetry-item">
+                <span>OFFICIAL FRX PORTAL:</span>
+                <span class="telemetry-highlight">FRX-2026.VERCEL.APP</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="nav-shell">
+            <a href="#top" class="brand-lockup">
+                <div class="brand-emblem">
+                    <img src="https://i.ibb.co/pjsyv54Z/photo-output.jpg" alt="ZERR × FRX 合併識別標誌">
+                </div>
+                <div class="brand-title-group">
+                    <div class="brand-wordmark">
+                        <span>ZERR</span>
+                        <span class="cross">×</span>
+                        <span>FRX</span>
+                    </div>
+                    <span class="brand-sub">2027.1/1 正式合併</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="主要導覽">
+                <a href="#announcement" class="nav-link">合併公告</a>
+                <a href="#statement" class="nav-link">聯合聲明</a>
+                <a href="#heritage" class="nav-link">雙品牌沿革</a>
+                <a href="#synergy" class="nav-link">整合架構</a>
+                <a href="#timeline" class="nav-link">里程碑</a>
+                <a href="#faq" class="nav-link">常見問題</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="status-pill">
+                    <span class="status-pulse"></span>
+                    <span>2027.1/1 SCHEDULED</span>
+                </div>
+                <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-frx">
+                    <span>FRX 官網</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="開啟導覽選單" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="#announcement">合併公告</a>
+        <a href="#statement">聯合聲明</a>
+        <a href="#heritage">雙品牌沿革</a>
+        <a href="#synergy">整合架構</a>
+        <a href="#timeline">里程碑</a>
+        <a href="#faq">常見問題</a>
+        <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer">前往 FRX 官網 ↗</a>
+    </div>
+
+    <main id="top">
+        <section class="hero-section" id="announcement">
+            <div class="architectural-grid" aria-hidden="true"></div>
+            <div class="hero-beam" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="hero-grid-layout">
+                    <div>
+                        <div class="eyebrow-tag reveal">
+                            <span>OFFICIAL MERGER PROTOCOL</span>
+                            <span>•</span>
+                            <span>2027.1/1 正式合併</span>
+                        </div>
+
+                        <h1 class="hero-headline reveal reveal-delay-1">
+                            跨越十一載技術積澱，<br>
+                            <span class="gold-accent">2027.1/1 正式合併</span>
+                        </h1>
+
+                        <p class="hero-lead reveal reveal-delay-2">
+                            創立於 2015 年的底層系統與精密工程先驅 <strong>ZERR 科技</strong>，與誕生於 2026 年的次世代智慧軟體與交互架構創新者 <strong>FRX 科技</strong>，正式宣布將於 <strong>2027 年 1 月 1 日（2027.1/1）</strong>完成全面戰略合併，攜手構築統一的未來科技生態系。
+                        </p>
+
+                        <div class="hero-cta-row reveal reveal-delay-3">
+                            <a href="#statement" class="btn-primary-gold">
+                                <span>閱讀董事會聯合聲明</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                            </a>
+                            <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-secondary-outline">
+                                <span>探索 FRX 2026 官方網站</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="reveal reveal-delay-2">
+                        <div class="monolith-card" data-spotlight>
+                            <div class="monolith-header">
+                                <span>ENTITY INTEGRATION</span>
+                                <span>REF: ZERR-FRX-2027</span>
+                            </div>
+
+                            <div class="dual-crest-stage">
+                                <div class="crest-box">
+                                    <div class="crest-avatar">
+                                        <img src="https://i.ibb.co/pjsyv54Z/photo-output.jpg" alt="ZERR 2015 標誌">
+                                    </div>
+                                    <div class="crest-name">ZERR</div>
+                                    <div class="crest-year">EST. 2015</div>
+                                </div>
+
+                                <div class="fusion-connector">
+                                    <div class="fusion-node">×</div>
+                                </div>
+
+                                <div class="crest-box">
+                                    <div class="crest-avatar">
+                                        <img src="https://cdn.phototourl.com/member/2026-10-23-a514ae5d-6a2a-415f-a975-0f91cc08324c.webp" alt="FRX 2026 標誌">
+                                    </div>
+                                    <div class="crest-name">FRX</div>
+                                    <div class="crest-year">EST. 2026</div>
+                                </div>
+                            </div>
+
+                            <div class="countdown-panel">
+                                <div class="countdown-label">
+                                    <span>距離 2027.1/1 正式合併生效</span>
+                                    <span id="countdownStatus">UTC+8</span>
+                                </div>
+                                <div class="countdown-digits">
+                                    <div class="digit-cell">
+                                        <div class="digit-value" id="cdDays">000</div>
+                                        <div class="digit-unit">DAYS</div>
+                                    </div>
+                                    <div class="digit-cell">
+                                        <div class="digit-value" id="cdHours">00</div>
+                                        <div class="digit-unit">HOURS</div>
+                                    </div>
+                                    <div class="digit-cell">
+                                        <div class="digit-value" id="cdMinutes">00</div>
+                                        <div class="digit-unit">MINS</div>
+                                    </div>
+                                    <div class="digit-cell highlight">
+                                        <div class="digit-value" id="cdSeconds">00</div>
+                                        <div class="digit-unit">SECS</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="statement">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">01 / EXECUTIVE COMMUNIQUÉ</span>
+                    <h2 class="section-title">致全球用戶、開發者與合作夥伴的聯合聲明</h2>
+                    <p class="section-desc">
+                        兩家分別代表深厚基礎設施底蘊與新世代系統美學的科技企業，將於 2027.1/1 合而為一。
+                    </p>
+                </div>
+
+                <article class="editorial-paper reveal">
+                    <div class="letter-meta">
+                        <span>JOINT EXECUTIVE STATEMENT • ZERR 2015 & FRX 2026</span>
+                        <span>EFFECTIVE DATE: 2027.1/1 正式合併</span>
+                    </div>
+
+                    <div class="letter-body">
+                        <div class="letter-col">
+                            <p>
+                                自 2015 年創立以來，<strong>ZERR 科技（ZERR 2015）</strong>始終專注於最嚴苛的底層系統架構、高併發運算中台與精密軟硬體工程。過去十一年間，我們堅信唯有穩定、純粹且經得起時間考驗的技術根基，才能支撐真正長遠的數位創新。
+                            </p>
+                            <p>
+                                而在 2026 年，<strong>FRX 科技（FRX 2026）</strong>以銳不可當的姿態誕生，在次世代作業系統交互、空間視覺設計語言與原生智慧運算領域樹立了全新標竿，展現出令人驚豔的創造力與執行速度。
+                            </p>
+                        </div>
+
+                        <div class="letter-col">
+                            <p>
+                                在經過雙方核心研發團隊與董事會的深度共識後，我們正式決定：<strong>ZERR 科技與 FRX 科技將於 2027.1/1 正式合併。</strong>這並非單純的組織整併，而是一場「十一載底層工程深度」與「新世代智慧體驗高度」的精準對接。
+                            </p>
+                            <p>
+                                合併生效後，雙方現有的所有產品服務、用戶帳戶權益與企業級合約皆將無縫延續並獲得全面升級。我們期待在 2027 年的第一天，以全新的統一姿態與您共同見證下一代運算體驗的誕生。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="letter-signature-row">
+                        <div class="sig-block">
+                            <div class="sig-logo">
+                                <img src="https://i.ibb.co/pjsyv54Z/photo-output.jpg" alt="ZERR 2015 印鑑">
+                            </div>
+                            <div>
+                                <div class="sig-title">ZERR 科技董事會</div>
+                                <div class="sig-sub">ZERR TECHNOLOGIES • FOUNDED 2015</div>
+                            </div>
+                        </div>
+
+                        <div class="sig-block">
+                            <div class="sig-logo">
+                                <img src="https://cdn.phototourl.com/member/2026-10-23-a514ae5d-6a2a-415f-a975-0f91cc08324c.webp" alt="FRX 2026 印鑑">
+                            </div>
+                            <div>
+                                <div class="sig-title">FRX 科技執行委員會</div>
+                                <div class="sig-sub">FRX TECHNOLOGIES • FOUNDED 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block" id="heritage">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">02 / DUAL HERITAGE</span>
+                    <h2 class="section-title">雙品牌沿革：ZERR 2015 與 FRX 2026</h2>
+                    <p class="section-desc">
+                        十一年磨一劍的工程紀律，遇見為未來十年而生的先鋒設計與智慧核心。
+                    </p>
+                </div>
+
+                <div class="heritage-grid">
+                    <div class="spotlight-card reveal" data-spotlight>
+                        <div class="card-top-bar">
+                            <div class="entity-badge">
+                                <img src="https://i.ibb.co/pjsyv54Z/photo-output.jpg" alt="ZERR 2015 Logo">
+                                <div>
+                                    <h3 style="font-size: 20px; font-weight: 700;">ZERR 科技公司</h3>
+                                    <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">INFRASTRUCTURE & SYSTEMS</span>
+                                </div>
+                            </div>
+                            <span class="entity-tag">ZERR 2015</span>
+                        </div>
+
+                        <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+                            創立於 2015 年，ZERR 長期深耕分散式運算基礎設施、低延遲資料傳輸協定與高可靠度企業級系統解決方案，為超過數百萬終端與開發者提供零妥協的底層效能保障。
+                        </p>
+
+                        <div class="metric-strip">
+                            <div>
+                                <div class="metric-num">2015</div>
+                                <div class="metric-label">創立年份</div>
+                            </div>
+                            <div>
+                                <div class="metric-num">11+ YRS</div>
+                                <div class="metric-label">底層架構累積</div>
+                            </div>
+                            <div>
+                                <div class="metric-num">99.99%</div>
+                                <div class="metric-label">核心服務可用性</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-card reveal reveal-delay-1" data-spotlight>
+                        <div class="card-top-bar">
+                            <div class="entity-badge">
+                                <img src="https://cdn.phototourl.com/member/2026-10-23-a514ae5d-6a2a-415f-a975-0f91cc08324c.webp" alt="FRX 2026 Logo">
+                                <div>
+                                    <h3 style="font-size: 20px; font-weight: 700;">FRX 科技公司</h3>
+                                    <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">NEXT-GEN OS & SPATIAL AI</span>
+                                </div>
+                            </div>
+                            <span class="entity-tag">FRX 2026</span>
+                        </div>
+
+                        <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+                            誕生於 2026 年，FRX 以極致流暢的人機互動介面、模組化作業系統生態與多模態智慧引擎聞名，致力於消除複雜技術與直覺體驗之間的隔閡。
+                        </p>
+
+                        <div class="metric-strip">
+                            <div>
+                                <div class="metric-num">2026</div>
+                                <div class="metric-label">創立年份</div>
+                            </div>
+                            <div>
+                                <div class="metric-num">AI-NATIVE</div>
+                                <div class="metric-label">原生智慧架構</div>
+                            </div>
+                            <div>
+                                <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                                    <div class="metric-num" style="color: var(--accent-gold-light); font-size: 16px;">FRX 官網 ↗</div>
+                                    <div class="metric-label">frx-2026.vercel.app</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="synergy">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">03 / UNIFIED ARCHITECTURE</span>
+                    <h2 class="section-title">2027.1/1 合併後的四大核心整合維度</h2>
+                    <p class="section-desc">
+                        點擊下方架構模組，檢視 ZERR（2015）與 FRX（2026）如何實現全堆疊技術協同。
+                    </p>
+                </div>
+
+                <div class="synergy-tabs reveal">
+                    <div class="tab-bar" role="tablist">
+                        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="core">01. 核心運算中台</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="design">02. 統一設計語言</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="identity">03. 單一帳戶與生態</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="security">04. 零信任資安護城河</button>
+                    </div>
+
+                    <div class="tab-panel active" id="panel-core">
+                        <div>
+                            <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 14px;">ZERR 分布式算力引擎 × FRX 神經推理層</h3>
+                            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+                                透過將 FRX 2026 的低功耗即時推理模型直接部署於 ZERR 2015 累積十一年的全球邊緣節點網路，全系統回應延遲大幅降低，實現跨裝置無感同步與毫秒級智慧運算。
+                            </p>
+                        </div>
+                        <div class="spec-list">
+                            <div class="spec-item">
+                                <span class="spec-key">底層引擎來源</span>
+                                <span class="spec-val">ZERR Core Engine (2015–2026)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">智慧調度層</span>
+                                <span class="spec-val">FRX Neural Runtime (2026)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">全面上線時程</span>
+                                <span class="spec-val">2027.1/1 正式合併啟用</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" id="panel-design">
+                        <div>
+                            <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 14px;">精密工業級秩序感 × 流體微交互美學</h3>
+                            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+                                融合 ZERR 嚴謹清晰的資訊密度規範與 FRX 細膩的光學材質與物理動態曲線，為桌面端、行動端與空間運算介面建立高度一致且直覺的新世代互動標準。
+                            </p>
+                        </div>
+                        <div class="spec-list">
+                            <div class="spec-item">
+                                <span class="spec-key">設計系統代號</span>
+                                <span class="spec-val">ZF-UI Architecture 1.0</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">動態響應標準</span>
+                                <span class="spec-val">120Hz Adaptive Physics</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">參考體驗入口</span>
+                                <span class="spec-val">frx-2026.vercel.app</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" id="panel-identity">
+                        <div>
+                            <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 14px;">單一通行證貫通雙品牌全線服務</h3>
+                            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+                                自 2027.1/1 起，無論您原本是 ZERR 2015 的長期企業用戶，或是 FRX 2026 的新生代創作者，皆可透過統一識別帳戶無縫存取雙方的雲端儲存、開發者工具與專屬會員禮遇。
+                            </p>
+                        </div>
+                        <div class="spec-list">
+                            <div class="spec-item">
+                                <span class="spec-key">帳戶遷移方式</span>
+                                <span class="spec-val">零中斷自動無縫升級</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">既有訂閱與授權</span>
+                                <span class="spec-val">100% 完整保留並擴充</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">開放生態 API</span>
+                                <span class="spec-val">Unified SDK v2027.1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" id="panel-security">
+                        <div>
+                            <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 14px;">端到端硬體級加密與隱私保護架構</h3>
+                            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.8;">
+                                承襲 ZERR 服務金融與企業級客戶的最高資安合規標準，並結合 FRX 的本地端沙盒隱私運算技術，確保每一筆使用者資料都在嚴密防護下運行。
+                            </p>
+                        </div>
+                        <div class="spec-list">
+                            <div class="spec-item">
+                                <span class="spec-key">加密防護等級</span>
+                                <span class="spec-val">End-to-End Zero-Knowledge</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">本地隱私推理</span>
+                                <span class="spec-val">On-Device Isolated Enclave</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-key">合規稽核狀態</span>
+                                <span class="spec-val">ISO / SOC2 Type II Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="timeline">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">04 / STRATEGIC ROADMAP</span>
+                    <h2 class="section-title">從 2015 到 2027.1/1 的歷史演進軌跡</h2>
+                    <p class="section-desc">
+                        每一個關鍵時間節點，都見證了雙品牌從獨立探索走向深度融合的堅定步伐。
+                    </p>
+                </div>
+
+                <div class="timeline-wrapper" id="timelineWrapper">
+                    <div class="timeline-rail-bg"></div>
+                    <div class="timeline-rail-fill" id="timelineRailFill"></div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2015 • ZERR 創立元年</span>
+                            <h3 class="timeline-title">ZERR 科技正式成立（ZERR 2015）</h3>
+                            <p class="timeline-desc">
+                                確立「以精密工程構築可靠數位基石」的核心使命，展開長達十一年的底層系統研發與全球基礎設施布局。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2026 • FRX 誕生與突破</span>
+                            <h3 class="timeline-title">FRX 科技正式發布（FRX 2026）</h3>
+                            <p class="timeline-desc">
+                                FRX 科技正式亮相並上線官方網站（frx-2026.vercel.app），以次世代系統架構與極簡美學迅速成為業界焦點。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2026.Q4 • 戰略合併簽署</span>
+                            <h3 class="timeline-title">雙方董事會正式簽署合併協議</h3>
+                            <p class="timeline-desc">
+                                ZERR 與 FRX 正式對外公布合併計畫，成立聯合技術整合委員會，啟動核心架構對接與品牌統一籌備工作。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item major reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2027.1/1 • 正式合併生效日</span>
+                            <h3 class="timeline-title">ZERR 科技 × FRX 科技 2027.1/1 正式合併</h3>
+                            <p class="timeline-desc">
+                                於 2027 年 1 月 1 日零時正式完成法律實體、研發團隊、產品生態與品牌識別的全面合併，開啟全新紀元。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2027.Q3 • 全球聯合發表會</span>
+                            <h3 class="timeline-title">首款雙基因旗艦生態系統亮相</h3>
+                            <p class="timeline-desc">
+                                發表合併後首個深度整合 ZERR 底層算力引擎與 FRX 次世代作業系統的指標性產品矩陣。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">05 / MERGER FAQ</span>
+                    <h2 class="section-title">合併事務與用戶權益常見問題</h2>
+                    <p class="section-desc">
+                        針對您最關心的服務延續、帳戶整合與未來規劃，提供透明且明確的官方解答。
+                    </p>
+                </div>
+
+                <div class="faq-list reveal">
+                    <div class="faq-item open">
+                        <button class="faq-trigger" aria-expanded="true">
+                            <span>ZERR 科技與 FRX 科技將於何時正式完成合併？</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <div class="faq-answer-inner">
+                                <p class="faq-answer-text">
+                                    兩家公司將於 <strong>2027 年 1 月 1 日（2027.1/1）</strong>正式合併生效。在此之前，雙方將依照既定時程完成技術中台對接與服務升級測試，確保在 2027.1/1 當天實現零停機、無縫隙的平滑過渡。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span>合併後，我原本在 ZERR（2015）或 FRX（2026）的帳戶與資料會受影響嗎？</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <div class="faq-answer-inner">
+                                <p class="faq-answer-text">
+                                    不會受到任何負面影響。所有現有帳戶資料、雲端專案、訂閱方案與企業級服務協議都將 100% 完整保留。自 2027.1/1 起，您將自動獲得跨雙品牌生態的統一存取權限，無需重新註冊或繁瑣轉移。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span>如何造訪 FRX 科技（FRX 2026）的官方網站以了解更多產品細節？</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <div class="faq-answer-inner">
+                                <p class="faq-answer-text">
+                                    您可以隨時點擊本網站頂部導覽列或頁尾的「FRX 官網」按鈕，或直接前往 <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer" style="color: var(--accent-gold-light); text-decoration: underline;">https://frx-2026.vercel.app</a> 瀏覽 FRX 2026 的最新技術發布與生態介紹。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span>2027.1/1 合併後，雙品牌的歷史定位與技術路線將如何延續？</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer-wrap">
+                            <div class="faq-answer-inner">
+                                <p class="faq-answer-text">
+                                    ZERR 2015 代表的「高可靠性基礎設施與底層系統工程」與 FRX 2026 代表的「次世代智慧系統與極致人機互動」將成為新集團的兩大核心技術支柱，共同驅動 2027 年及未來的全線創新產品。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand-row">
+                        <div class="footer-logos">
+                            <img src="https://i.ibb.co/pjsyv54Z/photo-output.jpg" alt="ZERR 2015 Logo">
+                            <img src="https://cdn.phototourl.com/member/2026-10-23-a514ae5d-6a2a-415f-a975-0f91cc08324c.webp" alt="FRX 2026 Logo">
+                        </div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 700; letter-spacing: 0.1em;">ZERR × FRX</div>
+                            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-gold);">2027.1/1 正式合併</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.8; max-width: 340px;">
+                        匯聚 ZERR 科技（2015）十一載底層工程底蘊與 FRX 科技（2026）新世代智慧生態，將於 2027.1/1 正式合併啟航。
+                    </p>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">合併專區</div>
+                    <ul class="footer-links">
+                        <li><a href="#announcement">合併正式公告</a></li>
+                        <li><a href="#statement">董事會聯合聲明</a></li>
+                        <li><a href="#synergy">四大整合架構</a></li>
+                        <li><a href="#timeline">2027.1/1 里程碑</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">品牌生態</div>
+                    <ul class="footer-links">
+                        <li><a href="#heritage">ZERR 科技（ZERR 2015）</a></li>
+                        <li><a href="#heritage">FRX 科技（FRX 2026）</a></li>
+                        <li>
+                            <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer">
+                                <span>FRX 官方網站</span>
+                                <span>↗</span>
+                            </a>
+                        </li>
+                        <li><a href="#faq">用戶權益與 FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">官方資訊</div>
+                    <ul class="footer-links">
+                        <li style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">MERGER DATE: 2027.1/1</li>
+                        <li style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">ZERR FOUNDED: 2015</li>
+                        <li style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);">FRX FOUNDED: 2026</li>
+                        <li>
+                            <a href="https://frx-2026.vercel.app" target="_blank" rel="noopener noreferrer" style="color: var(--accent-gold-light); font-family: var(--font-mono); font-size: 12px;">
+                                frx-2026.vercel.app ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2015–2027 ZERR Technologies & FRX Technologies. 2027.1/1 正式合併. All Rights Reserved.</div>
+                <div style="font-family: var(--font-mono);">ZERR 2015 × FRX 2026 • OFFICIAL MERGER PORTAL</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const cursorGlow = document.getElementById('cursorGlow');
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let glowX = mouseX;
+            let glowY = mouseY;
+
+            window.addEventListener('mousemove', function (e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            }, { passive: true });
+
+            function animateGlow() {
+                glowX += (mouseX - glowX) * 0.12;
+                glowY += (mouseY - glowY) * 0.12;
+                if (cursorGlow) {
+                    cursorGlow.style.left = glowX + 'px';
+                    cursorGlow.style.top = glowY + 'px';
+                }
+                requestAnimationFrame(animateGlow);
+            }
+            requestAnimationFrame(animateGlow);
+
+            const spotlightCards = document.querySelectorAll('[data-spotlight]');
+            spotlightCards.forEach(function (card) {
+                card.addEventListener('mousemove', function (e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', x + 'px');
+                    card.style.setProperty('--mouse-y', y + 'px');
+                }, { passive: true });
+            });
+
+            const siteHeader = document.getElementById('siteHeader');
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 36) {
+                    siteHeader.classList.add('scrolled');
+                } else {
+                    siteHeader.classList.remove('scrolled');
+                }
+            }, { passive: true });
+
+            mobileToggle.addEventListener('click', function () {
+                const isOpen = mobileDrawer.classList.toggle('open');
+                mobileToggle.setAttribute('aria-expanded', String(isOpen));
+                mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+            });
+
+            mobileDrawer.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    mobileDrawer.classList.remove('open');
+                    mobileToggle.setAttribute('aria-expanded', 'false');
+                    mobileDrawer.setAttribute('aria-hidden', 'true');
+                });
+            });
+
+            const targetTimestamp = new Date('2027-01-01T00:00:00+08:00').getTime();
+            const cdDays = document.getElementById('cdDays');
+            const cdHours = document.getElementById('cdHours');
+            const cdMinutes = document.getElementById('cdMinutes');
+            const cdSeconds = document.getElementById('cdSeconds');
+            const countdownStatus = document.getElementById('countdownStatus');
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetTimestamp - now;
+
+                if (diff <= 0) {
+                    cdDays.textContent = '000';
+                    cdHours.textContent = '00';
+                    cdMinutes.textContent = '00';
+                    cdSeconds.textContent = '00';
+                    countdownStatus.textContent = '2027.1/1 正式合併已生效';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                cdDays.textContent = String(days).padStart(3, '0');
+                cdHours.textContent = String(hours).padStart(2, '0');
+                cdMinutes.textContent = String(minutes).padStart(2, '0');
+                cdSeconds.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const targetId = 'panel-' + btn.getAttribute('data-tab');
+                    tabButtons.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    tabPanels.forEach(function (p) {
+                        p.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            });
+
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(function (item) {
+                const trigger = item.querySelector('.faq-trigger');
+                trigger.addEventListener('click', function () {
+                    const isOpen = item.classList.contains('open');
+                    faqItems.forEach(function (other) {
+                        other.classList.remove('open');
+                        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(function (el) {
+                revealObserver.observe(el);
+            });
+
+            const timelineWrapper = document.getElementById('timelineWrapper');
+            const timelineRailFill = document.getElementById('timelineRailFill');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            function updateTimelineProgress() {
+                if (!timelineWrapper || !timelineRailFill) return;
+                const rect = timelineWrapper.getBoundingClientRect();
+                const viewportCenter = window.innerHeight * 0.65;
+                const scrolled = viewportCenter - rect.top;
+                const percentage = Math.max(0, Math.min(100, (scrolled / rect.height) * 100));
+                timelineRailFill.style.height = percentage + '%';
+
+                timelineItems.forEach(function (item) {
+                    const itemRect = item.getBoundingClientRect();
+                    if (itemRect.top < viewportCenter) {
+                        item.classList.add('is-reached');
+                    } else {
+                        item.classList.remove('is-reached');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+            updateTimelineProgress();
+        })();
+    </script>
+</body>
+</html>
